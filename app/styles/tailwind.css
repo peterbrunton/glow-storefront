@@ -1,6 +1,45 @@
-/**
- * Configure Tailwind v4 in this file using CSS variables and directives:
- * https://tailwindcss.com/docs/v4-beta#css-first-configuration
- */
+:root {
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 
-@import 'tailwindcss';
+  --color-bg: #f9fafb;
+  --color-fg: #0f172a;
+  --color-muted: #475569;
+  --color-border: #e5e7eb;
+  --color-accent: #0ea5e9;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  --shadow-sm: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+@theme {
+  --font-sans: var(--font-sans);
+
+  --color-bg: var(--color-bg);
+  --color-fg: var(--color-fg);
+  --color-muted: var(--color-muted);
+  --color-border: var(--color-border);
+  --color-accent: var(--color-accent);
+
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+
+  --space-1: var(--space-1);
+  --space-2: var(--space-2);
+  --space-3: var(--space-3);
+  --space-4: var(--space-4);
+  --space-5: var(--space-5);
+  --space-6: var(--space-6);
+
+  --shadow-sm: var(--shadow-sm);
+}
+
+@import "tailwindcss";
