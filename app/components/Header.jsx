@@ -9,17 +9,25 @@ import {useAside} from '~/components/Aside';
 export function Header({header, isLoggedIn, cart, publicStoreDomain}) {
   const {shop, menu} = header;
   return (
-    <header className="header">
-      <NavLink prefetch="intent" to="/" style={activeLinkStyle} end>
-        <strong>{shop.name}</strong>
-      </NavLink>
-      <HeaderMenu
-        menu={menu}
-        viewport="desktop"
-        primaryDomainUrl={header.shop.primaryDomain.url}
-        publicStoreDomain={publicStoreDomain}
-      />
-      <HeaderCtas isLoggedIn={isLoggedIn} cart={cart} />
+    <header className="sticky top-0 z-20 border-b border-[var(--color-border)] bg-white/90 backdrop-blur">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
+        <NavLink
+          prefetch="intent"
+          to="/"
+          className="text-lg font-semibold tracking-tight"
+          style={activeLinkStyle}
+          end
+        >
+          {shop.name}
+        </NavLink>
+        <HeaderMenu
+          menu={menu}
+          viewport="desktop"
+          primaryDomainUrl={header.shop.primaryDomain.url}
+          publicStoreDomain={publicStoreDomain}
+        />
+        <HeaderCtas isLoggedIn={isLoggedIn} cart={cart} />
+      </div>
     </header>
   );
 }
@@ -38,7 +46,10 @@ export function HeaderMenu({
   viewport,
   publicStoreDomain,
 }) {
-  const className = `header-menu-${viewport}`;
+  const className =
+    viewport === 'desktop'
+      ? 'hidden items-center gap-6 md:flex'
+      : 'flex flex-col gap-4';
   const {close} = useAside();
 
   return (
@@ -48,6 +59,7 @@ export function HeaderMenu({
           end
           onClick={close}
           prefetch="intent"
+          className="text-sm font-medium"
           style={activeLinkStyle}
           to="/"
         >
@@ -66,7 +78,7 @@ export function HeaderMenu({
             : item.url;
         return (
           <NavLink
-            className="header-menu-item"
+            className="text-sm font-medium hover:text-[var(--color-accent)] transition-colors"
             end
             key={item.id}
             onClick={close}
@@ -87,9 +99,14 @@ export function HeaderMenu({
  */
 function HeaderCtas({isLoggedIn, cart}) {
   return (
-    <nav className="header-ctas" role="navigation">
+    <nav className="flex items-center gap-3" role="navigation">
       <HeaderMenuMobileToggle />
-      <NavLink prefetch="intent" to="/account" style={activeLinkStyle}>
+      <NavLink
+        prefetch="intent"
+        to="/account"
+        className="text-sm font-medium hover:text-[var(--color-accent)] transition-colors"
+        style={activeLinkStyle}
+      >
         <Suspense fallback="Sign in">
           <Await resolve={isLoggedIn} errorElement="Sign in">
             {(isLoggedIn) => (isLoggedIn ? 'Account' : 'Sign in')}
@@ -106,10 +123,11 @@ function HeaderMenuMobileToggle() {
   const {open} = useAside();
   return (
     <button
-      className="header-menu-mobile-toggle reset"
+      className="md:hidden inline-flex items-center justify-center rounded-[var(--radius-sm)] border border-[var(--color-border)] px-3 py-2 text-sm font-semibold"
       onClick={() => open('mobile')}
     >
-      <h3>☰</h3>
+      <span aria-hidden>☰</span>
+      <span className="sr-only">Open menu</span>
     </button>
   );
 }
@@ -117,7 +135,10 @@ function HeaderMenuMobileToggle() {
 function SearchToggle() {
   const {open} = useAside();
   return (
-    <button className="reset" onClick={() => open('search')}>
+    <button
+      className="text-sm font-medium hover:text-[var(--color-accent)] transition-colors"
+      onClick={() => open('search')}
+    >
       Search
     </button>
   );
@@ -133,6 +154,7 @@ function CartBadge({count}) {
   return (
     <a
       href="/cart"
+      className="relative text-sm font-medium hover:text-[var(--color-accent)] transition-colors"
       onClick={(e) => {
         e.preventDefault();
         open('cart');
@@ -144,7 +166,10 @@ function CartBadge({count}) {
         });
       }}
     >
-      Cart {count === null ? <span>&nbsp;</span> : count}
+      Cart
+      <span className="ml-1 inline-flex min-w-[24px] items-center justify-center rounded-full bg-[var(--color-accent)] px-2 py-[2px] text-xs font-semibold text-white">
+        {count === null ? '—' : count}
+      </span>
     </a>
   );
 }

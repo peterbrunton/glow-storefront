@@ -63,7 +63,7 @@ export default function Homepage() {
   /** @type {LoaderReturnData} */
   const data = useLoaderData();
   return (
-    <div className="home">
+    <div className="mx-auto max-w-6xl px-4 py-8 space-y-10">
       <FeaturedCollection collection={data.featuredCollection} />
       <RecommendedProducts products={data.recommendedProducts} />
     </div>
@@ -80,15 +80,24 @@ function FeaturedCollection({collection}) {
   const image = collection?.image;
   return (
     <Link
-      className="featured-collection"
+      className="group block overflow-hidden rounded-[var(--radius-md)] border border-[var(--color-border)] bg-white shadow-[var(--shadow-sm)]"
       to={`/collections/${collection.handle}`}
     >
       {image && (
-        <div className="featured-collection-image">
-          <Image data={image} sizes="100vw" />
+        <div className="aspect-[16/9]">
+          <Image
+            data={image}
+            sizes="100vw"
+            className="h-full w-full object-cover transition-transform duration-200 group-hover:scale-[1.01]"
+          />
         </div>
       )}
-      <h1>{collection.title}</h1>
+      <div className="p-4">
+        <h1 className="text-2xl font-semibold tracking-tight">
+          {collection.title}
+        </h1>
+        <p className="text-sm text-[var(--color-muted)]">Shop the latest</p>
+      </div>
     </Link>
   );
 }
@@ -100,12 +109,14 @@ function FeaturedCollection({collection}) {
  */
 function RecommendedProducts({products}) {
   return (
-    <div className="recommended-products">
-      <h2>Recommended Products</h2>
+    <div className="space-y-4">
+      <h2 className="text-xl font-semibold tracking-tight">
+        Recommended Products
+      </h2>
       <Suspense fallback={<div>Loading...</div>}>
         <Await resolve={products}>
           {(response) => (
-            <div className="recommended-products-grid">
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {response
                 ? response.products.nodes.map((product) => (
                     <ProductItem key={product.id} product={product} />
@@ -160,6 +171,12 @@ const RECOMMENDED_PRODUCTS_QUERY = `#graphql
       altText
       width
       height
+    }
+    variants(first: 1) {
+      nodes {
+        id
+        availableForSale
+      }
     }
   }
   query RecommendedProducts ($country: CountryCode, $language: LanguageCode)

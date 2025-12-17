@@ -76,12 +76,16 @@ export default function Collection() {
   const {collection} = useLoaderData();
 
   return (
-    <div className="collection">
-      <h1>{collection.title}</h1>
-      <p className="collection-description">{collection.description}</p>
+    <div className="mx-auto max-w-6xl px-4 py-8 space-y-4">
+      <h1 className="text-3xl font-semibold tracking-tight">
+        {collection.title}
+      </h1>
+      <p className="max-w-3xl text-[var(--color-muted)]">
+        {collection.description}
+      </p>
       <PaginatedResourceSection
         connection={collection.products}
-        resourcesClassName="products-grid"
+        resourcesClassName="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
       >
         {({node: product, index}) => (
           <ProductItem
@@ -125,6 +129,12 @@ const PRODUCT_ITEM_FRAGMENT = `#graphql
       }
       maxVariantPrice {
         ...MoneyProductItem
+      }
+    }
+    variants(first: 1) {
+      nodes {
+        id
+        availableForSale
       }
     }
   }
